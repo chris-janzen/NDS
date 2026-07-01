@@ -8,7 +8,7 @@
 
 namespace memory
 {
-NDS7::NDS7(std::span<std::byte> const mainRam)
+NDS7::NDS7(ByteSpan const mainRam)
 {
     readPageTable_.resize(PAGE_TABLE_SIZE, {nullptr, 0});
     writePageTable_.resize(PAGE_TABLE_SIZE, {nullptr, 0});
@@ -67,36 +67,5 @@ int NDS7::WriteMemory(u32 const address, u32 const value, arm::DataSize const le
     }
 
     return 0;
-}
-
-void NDS7::PopulatePageTable(PageTable& pgTbl,
-                             std::span<std::byte> const mem,
-                             int const cycles,
-                             u32 const baseAddr,
-                             u32 const endAddr)
-{
-    size_t const blockSize = endAddr - baseAddr;
-
-    if ((mem.size() < PAGE_SIZE) || (blockSize % mem.size() != 0))
-    {
-        throw std::invalid_argument("Invalid memory block attempted to map to page table");
-    }
-
-    size_t const mirrorCnt = blockSize / mem.size();
-    size_t const pgCnt = mem.size() / PAGE_SIZE;
-    size_t pgTblIndex = baseAddr >> PAGE_SHIFT;
-
-    if ((pgTblIndex + (mirrorCnt * pgCnt)) > pgTbl.size())
-    {
-        throw std::invalid_argument("Invalid address attempted to map to page table");
-    }
-
-    for (size_t i = 0; i < mirrorCnt; ++i)
-    {
-        for (size_t j = 0; j < pgCnt; ++j)
-        {
-            pgTbl[pgTblIndex++] = {&mem[j * PAGE_SIZE], cycles};
-        }
-    }
 }
 }  // namespace memory

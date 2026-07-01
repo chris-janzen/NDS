@@ -1,9 +1,11 @@
 #pragma once
 
 #include <include/ARM/ARM7.hpp>
+#include <include/ARM/ARM9.hpp>
 #include <include/Memory/MemoryBlock.hpp>
 #include <include/Memory/MemoryMap.hpp>
 #include <include/Memory/NDS7.hpp>
+#include <include/Memory/NDS9.hpp>
 #include <include/Types.hpp>
 
 class NintendoDS
@@ -23,9 +25,11 @@ private:
     /// Buses
     ///-----------------------------------------------------------------------------------------------------------------------------
     memory::NDS7 nds7_;
+    memory::NDS9 nds9_;
 
     ///-----------------------------------------------------------------------------------------------------------------------------
     /// CPUs
     ///-----------------------------------------------------------------------------------------------------------------------------
     arm::ARM7 arm7_;
+    arm::ARM9 arm9_;
 };

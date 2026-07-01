@@ -6,17 +6,14 @@
 #include <include/Utilties/CircularBuffer.hpp>
 #include <include/Utilties/Functor.hpp>
 
-namespace memory
-{
-class NDS7;
-}
+namespace memory { class Bus; }
 
 namespace arm
 {
 class ARM7
 {
-    using ReadCallback = MemberFunctor<std::pair<u32, int> (memory::NDS7::*)(u32, DataSize)>;
-    using WriteCallback = MemberFunctor<int (memory::NDS7::*)(u32, u32, DataSize)>;
+    using ReadCallback = MemberFunctor<std::pair<u32, int> (memory::Bus::*)(u32, DataSize)>;
+    using WriteCallback = MemberFunctor<int (memory::Bus::*)(u32, u32, DataSize)>;
 
 public:
     ARM7() = delete;

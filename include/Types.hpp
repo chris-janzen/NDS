@@ -3,6 +3,11 @@
 #include <cstddef>
 #include <cstdint>
 #include <limits>
+#include <span>
+
+// Generic span type
+
+using ByteSpan = std::span<std::byte>;
 
 // Unsigned fixed-width integer aliases
 

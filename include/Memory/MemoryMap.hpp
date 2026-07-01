@@ -24,6 +24,7 @@ constexpr size_t WRAM_SIZE = 64 * KiB;
 
 namespace nds9
 {
-constexpr size_t BIOS_SIZE = 4 * KiB;
+constexpr size_t ITCM_SIZE = 32 * KiB;
+constexpr size_t DTCM_SIZE = 16 * KiB;
 }  // namespace nds9
 }  // namespace memory
