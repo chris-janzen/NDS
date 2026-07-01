@@ -1,0 +1,5 @@
+project(NDS)
+
+target_sources(${PROJECT_NAME} PRIVATE
+    NDS7.cpp
+)

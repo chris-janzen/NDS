@@ -1,7 +1,6 @@
 #pragma once
 
 #include <include/Types.hpp>
-#include <include/Utilties/Functor.hpp>
 #include <utility>
 
 namespace arm
@@ -12,10 +11,6 @@ enum class DataSize : u8
     HALFWORD = 2,
     WORD = 4,
 };
-
-// Callbacks
-using ReadCallback = BasicFunctor<std::pair<u32, int>(u32, DataSize)>;
-using WriteCallback = BasicFunctor<int(u32, u32, DataSize)>;
 
 // Special general purpose register indexes
 constexpr u8 SP_INDEX = 13;

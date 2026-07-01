@@ -6,10 +6,18 @@
 #include <include/Utilties/CircularBuffer.hpp>
 #include <include/Utilties/Functor.hpp>
 
+namespace memory
+{
+class NDS7;
+}
+
 namespace arm
 {
 class ARM7
 {
+    using ReadCallback = MemberFunctor<std::pair<u32, int> (memory::NDS7::*)(u32, DataSize)>;
+    using WriteCallback = MemberFunctor<int (memory::NDS7::*)(u32, u32, DataSize)>;
+
 public:
     ARM7() = delete;
     ARM7(ARM7 const&) = delete;

@@ -5,3 +5,5 @@ target_sources(${PROJECT_NAME} PRIVATE
 )
 
 add_subdirectory(ARM)
+add_subdirectory(Memory)
+add_subdirectory(System)

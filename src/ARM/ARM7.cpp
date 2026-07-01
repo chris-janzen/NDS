@@ -14,6 +14,9 @@ int ARM7::Step(bool const irq, bool const fiq)
 {
     int cycles = 0;
 
+    // TODO: Handle FIQs
+    (void)fiq;
+
     if (irq && !reg_.IsIrqDisabled() && (pipeline_.Size() == 2))
     {
         HandleIRQ();
