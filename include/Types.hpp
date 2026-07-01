@@ -28,13 +28,6 @@ constexpr u32 KiB = 1024;
 constexpr u32 MiB = 1024 * KiB;
 constexpr u32 GiB = 1024 * MiB;
 
-enum class DataSize : u8
-{
-    BYTE = 1,
-    HALFWORD = 2,
-    WORD = 4,
-};
-
 // Bitwise constants
 
 constexpr u8 U8_MAX = std::numeric_limits<u8>::max();
